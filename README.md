@@ -1,17 +1,17 @@
 # Saurabh & Mayuri · Wedding Invitation
 
-A single-page, scrollable wedding invitation website. No build step: everything is in `index.html`, and all illustrations are inline SVG.
+A single-page, scrollable wedding invitation. No build step: the page is `index.html`, plus a few images.
 
 ## Flow
-1. **Opening screen**: Lord Ganesha, palace arch, hanging brass bells with marigold garlands, peacocks and potted plants.
-2. **Scroll screen**: S|M monogram, a golden scroll with a wax seal. Tap the scroll to unroll it and falling petals appear.
-3. **Invitation**: groom, bride, date, weekday, venue, and Add to Calendar (Google and .ics).
-4. **Celebrations**: Haldi, Mehendi, Sangeet, Wedding and Reception cards, each with an illustration, time, venue, colour theme and swatches.
-5. Countdown, directions and the closing note.
+1. **Opening screen:** Ganesha artwork (`ganesha.webp`) with hanging bells and marigold garlands.
+2. **Scroll screen:** the peacock painting (`peacock.webp`), the SM logo (`monogram.png`), and a golden scroll with a wax seal (`monogram-gold.png`). Tap it to unroll the invitation and petals fall.
+3. **Invitation:** groom, bride, date, muhurta, venue, and Add to Calendar (Google and .ics).
+4. **Celebrations:** Haldi, Cocktail Party, Mehendi (girls only), Wedding and Reception. Each card has animated caricatures in that event's dress code, plus the time, venue, directions and colour swatches.
+5. Countdown, the venue list with directions, and the closing note.
 
 ## Editing
-- **Events, times, venue and colours**: the `WEDDING` object near the top of the `<script>` in `index.html`.
-- **Parents' names, wording and monogram letters**: search `index.html` for `________`, `Saurabh` and `Mayuri`.
+- **Events, times, venues, dress codes and map links:** the `VENUES` and `WEDDING` objects near the top of the `<script>` in `index.html`.
+- **Parents' names and wording:** search `index.html` for `________`.
 
-## Hosting on GitHub Pages
-In the repository, go to Settings → Pages. Under Source, choose "Deploy from a branch", then pick `main` and `/ (root)`. The site goes live at `https://<username>.github.io/<repo>/`.
+## Hosting
+Served by GitHub Pages from the `main` branch root.

@@ -48,7 +48,9 @@ svg{display:block}
 .divider{width:min(240px,70%);margin:18px auto;color:var(--gold)}
 
 /* ---------- 1. Opening screen ---------- */
-.hero{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden}
+.hero{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;background:#6f8f62 url(ganesha.webp) center 40%/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:12px;border:1px solid rgba(233,205,132,.55);border-radius:6px;pointer-events:none;z-index:1}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,45,25,.30),transparent 22%,transparent 60%,rgba(30,45,25,.62));z-index:0}
 .hero .palace{position:absolute;inset:0;width:100%;height:100%}
 .hanging{position:absolute;top:0;width:16px;transform-origin:50% 0;animation:swing 4.6s ease-in-out infinite alternate;z-index:2}
 .hanging .string{width:12px;margin:0 auto;height:var(--len);
@@ -59,18 +61,18 @@ svg{display:block}
 .hanging:nth-child(3n){animation-duration:3.9s;animation-delay:-2.1s}
 @keyframes swing{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
 
-.hero-content{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;align-items:center;padding-top:clamp(150px,21svh,210px);text-align:center}
+.hero-content{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 24px clamp(70px,11svh,110px);text-align:center}
 .shloka{font-family:var(--deva);color:var(--maroon);font-size:clamp(1rem,4.2vw,1.25rem);letter-spacing:.04em;opacity:0;animation:fadeUp 1.4s .3s forwards;background:rgba(250,240,218,.92);padding:2px 14px;border-radius:999px;border:1px solid rgba(185,138,46,.5);position:relative;z-index:2}
 .ganesha{width:min(56vw,250px);height:auto;margin-top:6px;filter:drop-shadow(0 6px 14px rgba(122,84,24,.35));opacity:0;animation:glowIn 2s .6s forwards}
 .hero-title{margin-top:10px;opacity:0;animation:fadeUp 1.4s 1.4s forwards}
-.hero-title .h-display{font-size:clamp(1.15rem,5vw,1.5rem)}
-.hero-title p{font-style:italic;font-size:1.05rem;color:var(--ink);opacity:.85}
+.hero-title .h-display{font-size:clamp(1.3rem,6vw,1.7rem);color:#fbe7b0;text-shadow:0 1px 6px rgba(20,30,15,.55)}
+.hero-title p{font-style:italic;font-size:1.1rem;color:#fff7e6;text-shadow:0 1px 6px rgba(20,30,15,.6)}
 .peacock{position:absolute;bottom:3%;width:40%;z-index:2}
 .peacock.left{left:-3%}
 .peacock.right{right:-3%;transform:scaleX(-1)}
 .plant{position:absolute;bottom:0;width:20%;z-index:1}
 .plant.left{left:-2%}.plant.right{right:-2%;transform:scaleX(-1)}
-.scroll-hint{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:4;text-align:center;color:var(--maroon);text-decoration:none}
+.scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:4;text-align:center;color:#f3d38a;text-decoration:none}
 .scroll-hint span{display:block;font-family:var(--serif-display);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase}
 .scroll-hint svg{width:22px;height:22px;margin:4px auto 0;animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(6px)}}
@@ -78,14 +80,18 @@ svg{display:block}
 @keyframes glowIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
 
 /* ---------- 2. Scroll / reveal ---------- */
-.unveil{position:relative;min-height:100vh;min-height:100svh;padding:70px 28px 80px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.unveil{position:relative;min-height:100vh;min-height:100svh;padding:70px 28px 80px;background:url(peacock.webp) center/cover no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .corner{position:absolute;width:118px;height:118px;pointer-events:none}
 .corner.tl{top:-6px;left:-6px}
 .corner.tr{top:-6px;right:-6px;transform:scaleX(-1)}
 .corner.bl{bottom:-6px;left:-6px;transform:scaleY(-1)}
 .corner.br{bottom:-6px;right:-6px;transform:scale(-1,-1)}
 .monogram{width:132px;height:132px}
-.unveil .names-small{font-style:italic;font-size:1.15rem;margin:8px 0 30px;color:var(--maroon)}
+.unveil::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(251,243,225,.55),rgba(251,243,225,.12) 75%);pointer-events:none}
+.unveil > *{position:relative}
+.unveil .monogram{background:rgba(251,243,225,.92);border-radius:50%;box-shadow:0 6px 18px rgba(60,30,0,.25)}
+.unveil .names-small{font-style:italic;font-size:1.15rem;margin:12px 0 30px;color:var(--maroon);background:rgba(251,243,225,.92);padding:2px 18px;border-radius:999px}
+.unveil .tap{background:rgba(251,243,225,.92);padding:6px 16px;border-radius:999px}
 
 .scroll{position:relative;width:min(330px,88vw);border:0;background:none;cursor:pointer;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;padding:0 22px}
 .scroll:focus-visible{outline:2px dashed var(--gold);outline-offset:10px;border-radius:8px}
@@ -200,7 +206,155 @@ footer.block{padding-bottom:50px}
 .reveal.in{opacity:1;transform:none}
 
 @media (min-width:561px){ .page{margin:0 auto} }
-@media (prefers-reduced-motion:reduce){
+/* ---------- Folk-art accents (from the Ganesha & peacock references) ---------- */
+:root{
+  --sage:#4a6541; --sage-2:#3b4a36; --lotus:#e0718b; --lotus-d:#c2456a; --leaf:#5f9a5a; --peacock:#1f4f8f; --mustard:#e5b53a;
+  --band:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='20'%3E%3Crect width='24' height='20' fill='%23f6ecd6'/%3E%3Ccircle cx='6' cy='3' r='1.6' fill='%23c0283c'/%3E%3Ccircle cx='18' cy='3' r='1.6' fill='%23c0283c'/%3E%3Cpath d='M0 6.5h24M0 16.5h24' stroke='%231f4f8f' stroke-width='.9'/%3E%3Cpath d='M0 16 L6 7 L12 16Z' fill='%23e5b53a'/%3E%3Cpath d='M12 16 L18 7 L24 16Z' fill='%235f9a5a'/%3E%3Ccircle cx='12' cy='19' r='.9' fill='%23c0283c'/%3E%3Ccircle cx='0' cy='19' r='.9' fill='%23c0283c'/%3E%3C/svg%3E");
+  --water:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='56'%3E%3Crect width='180' height='56' fill='%2387b9c9'/%3E%3Cpath d='M0 12q11-7 22 0t22 0 22 0 22 0 22 0 22 0 22 0 22 0' stroke='%23f6ecd6' stroke-width='1.4' fill='none'/%3E%3Cpath d='M0 44q11-6 22 0t22 0 22 0 22 0 22 0 22 0 22 0 22 0' stroke='%231f4f8f' stroke-width='1' fill='none' opacity='.6'/%3E%3Cg fill='%231f4f8f' opacity='.55'%3E%3Ccircle cx='12' cy='24' r='1'/%3E%3Ccircle cx='96' cy='20' r='1'/%3E%3Ccircle cx='150' cy='36' r='1'/%3E%3Ccircle cx='30' cy='50' r='1'/%3E%3Ccircle cx='120' cy='50' r='1'/%3E%3C/g%3E%3Cpath d='M30 30q13-10 26 0q-13 10-26 0z' fill='%23e5b53a' stroke='%237a3b10' stroke-width='.9'/%3E%3Cpath d='M56 30l9-7v14z' fill='%23e5b53a' stroke='%237a3b10' stroke-width='.9'/%3E%3Cpath d='M38 25v10M44 24v12' stroke='%237a3b10' stroke-width='.6'/%3E%3Ccircle cx='34' cy='29' r='1.3' fill='%23222'/%3E%3Cpath d='M150 26q-11-8-22 0q11 8 22 0z' fill='%23e0718b' stroke='%237a1f3a' stroke-width='.9'/%3E%3Cpath d='M128 26l-8-6v12z' fill='%23e0718b' stroke='%237a1f3a' stroke-width='.9'/%3E%3Ccircle cx='146' cy='25' r='1.2' fill='%23222'/%3E%3Cpath d='M94 40c-4-6-2-12 4-14c6 2 8 8 4 14z' fill='%23f2a3b5' stroke='%23c2456a' stroke-width='.8'/%3E%3C/svg%3E");
+}
+.page{background-image:var(--noise),radial-gradient(rgba(125,31,42,.10) .9px,transparent 1.3px),radial-gradient(ellipse at 50% 30%,transparent 55%,rgba(122,84,24,.22));background-size:auto,16px 16px,auto}
+.folk-band{height:20px;background:var(--band) repeat-x;border-top:2px solid var(--maroon);border-bottom:2px solid var(--maroon);position:relative;z-index:2}
+.mandala{position:absolute;width:86px;height:86px;pointer-events:none;opacity:.9;
+  background:repeating-radial-gradient(circle at 0 0,#c0283c 0 3px,#f6ecd6 3px 6px,#e5b53a 6px 10px,#f6ecd6 10px 12px,#1f4f8f 12px 14px,#f6ecd6 14px 17px,#5f9a5a 17px 20px,#f6ecd6 20px 23px,#e0718b 23px 26px,#f6ecd6 26px 29px);
+  border-radius:0 0 100% 0}
+.mandala.tl{top:0;left:0}.mandala.tr{top:0;right:0;transform:scaleX(-1)}
+.mandala.bl{bottom:0;left:0;transform:scaleY(-1)}.mandala.br{bottom:0;right:0;transform:scale(-1)}
+.paper-inner{position:relative}
+.paper-inner .mandala{width:58px;height:58px;opacity:.75}
+.card{overflow:visible}
+.card-band{position:absolute;left:0;right:0;height:14px;background:var(--band) repeat-x;background-size:auto 14px}
+.card-band.top{top:0;border-radius:22px 22px 0 0;border-bottom:1.5px solid var(--accent)}
+.card-band.bottom{bottom:0;border-radius:0 0 22px 22px;border-top:1.5px solid var(--accent);transform:scaleY(-1)}
+.card::before{inset:22px 9px}.card::after{inset:26px 13px}
+.card{padding:44px 24px 38px}
+.block.green{background-color:var(--sage);background-image:var(--noise),radial-gradient(rgba(233,205,132,.10) .9px,transparent 1.3px);background-size:auto,16px 16px;color:#f6ead0}
+.block.green .h-display{color:#f3d38a}
+.block.green .label{color:#e9cd84}
+.block.green .countdown div{background:rgba(251,243,225,.06);border-color:rgba(233,205,132,.55)}
+.block.green .countdown b{color:#f3d38a}
+.block.green .countdown small{color:#e9cd84}
+.block.green .venue-card{background:rgba(251,243,225,.95);color:var(--ink)}
+.block.green .venue-card .label{color:var(--gold-d)}
+.lotus-row{width:min(220px,60%);height:auto;margin:0 auto 10px}
+footer.block{padding-bottom:96px}
+footer .water{position:absolute;left:0;right:0;bottom:0;height:56px;background:var(--water) repeat-x;border-top:2px solid var(--peacock)}
+/* couple logo */
+.monogram{display:grid;place-items:center;border-radius:50%;overflow:hidden}
+.monogram img{width:100%;height:100%;object-fit:contain;display:block}
+.unveil .monogram{width:150px;height:150px;padding:24px;background:#f6efe3;border:1.5px solid #a07a4a;box-shadow:0 0 0 5px rgba(251,243,225,.9),0 0 0 6.5px #a07a4a,0 8px 22px rgba(60,30,0,.28)}
+.unveil .inv .monogram{width:100px;height:100px;margin:0 auto 6px;border-radius:0;overflow:visible;background:none;border:0;box-shadow:none}/* ---------- bolder closed scroll ---------- */
+.scroll{width:min(360px,92vw);padding:0 26px;margin-top:6px}
+.scroll::before{content:"";position:absolute;left:50%;top:50%;width:150%;height:300%;transform:translate(-50%,-50%);
+  background:radial-gradient(ellipse at center,rgba(255,214,120,.8),rgba(255,214,120,.28) 40%,transparent 68%);
+  z-index:0;pointer-events:none;animation:halo 2.4s ease-in-out infinite;transition:opacity .8s}
+@keyframes halo{0%,100%{opacity:.5;transform:translate(-50%,-50%) scale(.9)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
+.scroll.open::before{opacity:0;animation:none}
+.rod{height:40px;border-radius:20px;background:
+  repeating-linear-gradient(90deg,transparent 0 22px,rgba(90,56,16,.35) 22px 23.5px,transparent 23.5px 26px,rgba(255,240,190,.55) 26px 27px,transparent 27px 48px),
+  linear-gradient(180deg,#4d300c 0%,#a87a2a 12%,#f9e7a8 34%,#fff6d4 42%,#d9ad4e 58%,#8a5d1c 84%,#3e2608 100%);
+  box-shadow:0 6px 14px rgba(60,30,0,.45),inset 0 0 0 1px rgba(90,56,16,.5)}
+.rod::before,.rod::after{top:-9px;width:28px;height:58px;border-radius:12px}
+.rod::before{left:-22px}.rod::after{right:-22px}
+.rod i{top:-14px;width:16px;height:68px}
+.rod i:first-child{left:-36px}.rod i:last-child{right:-36px}
+.rod .shine{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.rod .shine::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);animation:shine 3.2s ease-in-out infinite}
+.rod.bottom .shine::after{animation-delay:.25s}
+@keyframes shine{0%{left:-50%}60%,100%{left:120%}}
+.paper{margin:-10px 10px}
+.ribbon{width:42px;top:-22px;bottom:-22px;background:linear-gradient(90deg,#4a0f19,#a32a3a 30%,#c94456 50%,#a32a3a 70%,#4a0f19);box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.ribbon::before,.ribbon::after{content:"";position:absolute;top:0;bottom:0;width:3px;background:#e9cd84}
+.ribbon::before{left:5px}.ribbon::after{right:5px}
+.seal{width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:47% 53% 50% 50%/52% 46% 54% 48%;font-size:0;
+  background:radial-gradient(circle at 34% 28%,#e0606f,#a3202f 45%,#6e1220 80%);
+  box-shadow:0 8px 18px rgba(60,0,10,.45),inset 0 0 0 7px rgba(110,18,32,.55),inset 0 0 0 9px rgba(233,205,132,.4),inset -6px -8px 14px rgba(0,0,0,.35),inset 6px 6px 12px rgba(255,170,170,.25)}
+.seal img{width:64px;height:64px;filter:drop-shadow(0 1px 0 rgba(255,240,200,.45)) drop-shadow(0 -1px 1px rgba(60,0,10,.6))}
+.tassel{position:absolute;left:50%;bottom:-80px;width:16px;height:66px;z-index:3;transform-origin:50% 0;animation:swing 3.2s ease-in-out infinite alternate;transition:opacity .6s}
+.tassel.l{margin-left:-26px}.tassel.r{margin-left:10px;animation-delay:-1.4s}
+.tassel::before{content:"";position:absolute;left:7px;top:0;width:2px;height:24px;background:#c99a3a}
+.tassel::after{content:"";position:absolute;left:0;top:22px;width:16px;height:42px;border-radius:8px 8px 3px 3px;
+  background:radial-gradient(circle at 50% 6px,#fbecb8 0 5px,transparent 6px),repeating-linear-gradient(90deg,#b98a2e 0 2px,#e9cd84 2px 3px,#8a5d1c 3px 4px);
+  clip-path:polygon(25% 0,75% 0,100% 100%,0 100%)}
+.scroll.open .tassel{opacity:0}
+.unveil .tap{font-size:.8rem;margin-top:100px;padding:8px 20px;border:1px solid rgba(185,138,46,.6)}/* ---------- event caricatures, chips, venues ---------- */
+.card .people{display:block;width:100%;max-width:330px;height:auto;margin:0 auto 2px}
+.card .emblem{display:block;width:52px;height:46px;margin:0 auto 4px;opacity:.9}
+.chip{display:inline-block;margin-top:10px;padding:4px 14px;border-radius:999px;font-family:var(--serif-display);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;background:rgba(185,138,46,.14);border:1px solid rgba(185,138,46,.6);color:var(--gold-d)}
+.chip.girls{background:#fbe1e8;border-color:#e0718b;color:#a8244e;font-size:.7rem}
+.card.girls-only{background-color:#fdf1f2}
+.card .meta small{display:block;font-style:italic;font-size:.86rem;opacity:.75}
+.card .actions .btn{margin:4px 3px}
+.muhurta{margin-top:8px;font-style:italic;font-size:1.08rem;color:var(--maroon)}
+.venue-list{display:grid;gap:12px;margin-top:10px}
+.venue-item{padding:12px 8px;border-top:1px dashed rgba(185,138,46,.6)}
+.venue-item:first-child{border-top:0}
+.venue-item strong{display:block;font-family:var(--serif-display);font-weight:500;letter-spacing:.08em;color:var(--maroon)}
+.venue-item .for{display:block;font-style:italic;font-size:1rem;margin:2px 0 6px}
+.venue-item small{display:block;font-style:italic;opacity:.75;margin-bottom:4px}/* ---------- event section animations ---------- */
+.events{perspective:1400px}
+.card.reveal{opacity:0;transform:translateY(46px) rotateX(16deg) scale(.95);transform-origin:50% 0;transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.card.reveal.in{opacity:1;transform:none}
+.card.in:hover{transform:translateY(-6px);box-shadow:0 22px 40px rgba(94,21,32,.22),0 2px 6px rgba(94,21,32,.10)}
+.card > *:not(.ambient):not(.flower):not(.card-band){position:relative;z-index:1}
+/* guests pop in one by one, then sway */
+.card .people .fig{opacity:0;transform-box:fill-box;transform-origin:50% 100%}
+.card.in .people .fig{animation:figIn .8s cubic-bezier(.2,.9,.3,1.35) forwards,sway 3.2s ease-in-out infinite alternate;
+  animation-delay:calc(.35s + var(--i) * .16s),calc(1.3s + var(--i) * .45s)}
+.card .people .shadow{transform-box:fill-box;transform-origin:center;transform:scaleX(0)}
+.card.in .people .shadow{transform:scaleX(1);transition:transform .8s .4s ease}
+@keyframes figIn{from{opacity:0;transform:translateY(34px) scale(.86)}to{opacity:1;transform:none}}
+@keyframes sway{from{transform:rotate(-1.8deg)}to{transform:rotate(1.8deg) translateY(-2px)}}
+.card .spk{transform-box:fill-box;transform-origin:center;animation:twinkle 1.8s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.5)}50%{opacity:1;transform:scale(1.25)}}
+/* emblems */
+.emblem-wrap{position:relative;width:60px;height:50px;margin:0 auto 4px}
+.emblem-wrap .emblem{width:100%;height:100%;margin:0}
+.card.in .art-umbrella .emblem{transform-origin:50% 8%;animation:umbrella 2.6s ease-in-out infinite alternate}
+@keyframes umbrella{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+.card.in .art-gramophone .emblem{animation:bounce 1.1s ease-in-out infinite}
+@keyframes bounce{50%{transform:translateY(-3px) scale(1.04)}}
+.note{position:absolute;right:-4px;top:6px;font-size:14px;color:var(--accent);opacity:0}
+.card.in .note{animation:notes 2.4s ease-out infinite}
+.note.n2{animation-delay:.8s!important;right:-12px}.note.n3{animation-delay:1.6s!important;right:2px}
+@keyframes notes{0%{opacity:0;transform:translate(0,0) rotate(0)}20%{opacity:1}100%{opacity:0;transform:translate(14px,-30px) rotate(18deg)}}
+.card.in .art-pomegranate .emblem{transform-origin:0 100%;animation:branch 3s ease-in-out infinite alternate}
+@keyframes branch{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.card.in .art-lotus .emblem{transform-origin:50% 90%;animation:bloom 2.8s ease-in-out infinite}
+@keyframes bloom{50%{transform:scale(1.12)}}
+.card.in .art-elephant .emblem{animation:walk 1.4s ease-in-out infinite}
+@keyframes walk{25%{transform:translateY(-2px) rotate(-2deg)}75%{transform:translateY(-1px) rotate(2deg)}}
+/* title underline draws in */
+.card h3{display:inline-block}
+.card h3::after{content:"";display:block;height:1.5px;margin:4px auto 0;background:linear-gradient(90deg,transparent,var(--accent),transparent);transform:scaleX(0);transition:transform 1s .6s ease}
+.card.in h3::after{transform:scaleX(1)}
+/* swatches pop, girls-only badge pulses */
+.card.in .swatches span{animation:pop .55s cubic-bezier(.2,.9,.3,1.5) backwards;animation-delay:calc(.9s + var(--i) * .09s)}
+@keyframes pop{from{transform:scale(0)}}
+.card.in .chip.girls{animation:chipPulse 2.2s ease-in-out infinite}
+@keyframes chipPulse{50%{box-shadow:0 0 0 6px rgba(224,113,139,.18)}}
+/* ambient particles */
+.ambient{position:absolute;inset:0;border-radius:22px;overflow:hidden;pointer-events:none;z-index:0}
+.ambient i{position:absolute;left:var(--x);top:-24px;width:var(--s);height:calc(var(--s) * 1.25);background:var(--c);opacity:0;
+  border-radius:0 100% 0 100%;animation:drift var(--d) linear var(--delay) infinite}
+.ambient.spark i{top:auto;bottom:-16px;height:var(--s);border-radius:0;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation-name:rise}
+.ambient.glow i{top:var(--y);height:var(--s);border-radius:50%;box-shadow:0 0 10px 2px var(--c);animation-name:glow}
+.card:not(.in) .ambient i{animation-play-state:paused}
+@keyframes drift{0%{opacity:0;transform:translate(0,0) rotate(0)}10%{opacity:.75}85%{opacity:.6}100%{opacity:0;transform:translate(var(--sx),880px) rotate(400deg)}}
+@keyframes rise{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:.9}100%{opacity:0;transform:translate(var(--sx),-880px) scale(1.1)}}
+@keyframes glow{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.8;transform:scale(1)}}/* more breathing room inside and around the scroll */
+.paper-inner{padding:56px 34px 48px}
+.paper-inner .mandala{width:50px;height:50px}
+.inv .blessing{margin:14px 0 22px}
+.inv .person{margin:12px 0}
+.inv .date-block{margin:26px 0 8px}
+.inv .venue{margin-top:22px}
+.inv .cal{margin-top:28px;padding-top:22px}
+.unveil{padding:80px 34px 96px}.unveil .tap.gone{opacity:0;visibility:hidden;animation:none;margin-top:0;height:0;padding:0;border:0;overflow:hidden;transition:opacity .5s,margin .8s,height .8s}
+/* scroll padding, round 2: wider paper, deeper inner margins */
+.paper{margin:-10px 3px}
+.paper-inner{padding:68px 42px 60px;border-left:0;border-right:0;box-shadow:inset 14px 0 0 -12px rgba(185,138,46,.45),inset -14px 0 0 -12px rgba(185,138,46,.45)}
+.paper-inner .mandala{width:46px;height:46px}
+.inv .person .name{font-size:clamp(2.4rem,11vw,3.1rem)}@media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .petals{display:none}
 }
@@ -453,66 +607,6 @@ footer.block{padding-bottom:50px}
 
   <!-- ================= 1. Opening screen ================= -->
   <section class="hero" aria-label="Opening">
-    <svg class="palace" viewBox="0 0 420 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <rect width="420" height="760" fill="#ead6ad" opacity=".55"/>
-      <!-- jaali pattern on walls -->
-      <defs>
-        <pattern id="jaali" width="22" height="22" patternUnits="userSpaceOnUse">
-          <path d="M11 0 L22 11 L11 22 L0 11Z" fill="none" stroke="#b98a2e" stroke-width=".6" opacity=".45"/>
-          <circle cx="11" cy="11" r="1.4" fill="#b98a2e" opacity=".4"/>
-        </pattern>
-      </defs>
-      <rect width="420" height="760" fill="url(#jaali)"/>
-      <!-- cornice -->
-      <rect x="0" y="0" width="420" height="34" fill="#7d1f2a"/>
-      <rect x="0" y="34" width="420" height="6" fill="url(#gGold)"/>
-      <path d="M0 40 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0" fill="#b98a2e" opacity=".8"/>
-      <!-- side chhatris -->
-      <g fill="url(#gGold)" stroke="#7a5418" stroke-width="1">
-        <path d="M14 118 Q40 66 66 118Z"/><rect x="10" y="118" width="60" height="6"/>
-        <path d="M354 118 Q380 66 406 118Z"/><rect x="350" y="118" width="60" height="6"/>
-      </g>
-      <path d="M40 72 V58 M380 72 V58" stroke="#7a5418" stroke-width="2"/>
-      <circle cx="40" cy="56" r="3" fill="#c63a45"/><circle cx="380" cy="56" r="3" fill="#c63a45"/>
-      <g fill="#7d1f2a"><rect x="16" y="124" width="6" height="24"/><rect x="58" y="124" width="6" height="24"/><rect x="356" y="124" width="6" height="24"/><rect x="398" y="124" width="6" height="24"/></g>
-      <!-- columns -->
-      <g>
-        <rect x="18" y="148" width="44" height="612" fill="#f1e1bd" stroke="#b98a2e" stroke-width="1.2"/>
-        <rect x="358" y="148" width="44" height="612" fill="#f1e1bd" stroke="#b98a2e" stroke-width="1.2"/>
-        <g fill="url(#gGold)"><rect x="12" y="148" width="56" height="10"/><rect x="352" y="148" width="56" height="10"/><rect x="12" y="420" width="56" height="8"/><rect x="352" y="420" width="56" height="8"/></g>
-        <path d="M40 170 V410 M380 170 V410" stroke="#c63a45" stroke-width="2" stroke-dasharray="1 9" stroke-linecap="round"/>
-      </g>
-      <!-- main arch -->
-      <path d="M78 760 V330 C78 260 120 222 160 202 C186 189 200 172 210 148 C220 172 234 189 260 202 C300 222 342 260 342 330 V760" fill="url(#gArch)"/>
-      <path d="M78 760 V330 C78 260 120 222 160 202 C186 189 200 172 210 148 C220 172 234 189 260 202 C300 222 342 260 342 330 V760" fill="none" stroke="#7d1f2a" stroke-width="12"/>
-      <path d="M78 760 V330 C78 260 120 222 160 202 C186 189 200 172 210 148 C220 172 234 189 260 202 C300 222 342 260 342 330 V760" fill="none" stroke="#e9cd84" stroke-width="2.4"/>
-      <path d="M90 760 V334 C90 270 128 234 166 214 C190 202 202 186 210 166 C218 186 230 202 254 214 C292 234 330 270 330 334 V760" fill="none" stroke="#b98a2e" stroke-width="1" stroke-dasharray="3 4"/>
-      <!-- top centre chhatri -->
-      <g stroke="#7a5418" stroke-width="1">
-        <rect x="176" y="118" width="68" height="8" fill="url(#gGold)"/>
-        <path d="M182 118 Q210 58 238 118Z" fill="url(#gGold)"/>
-        <rect x="184" y="126" width="5" height="16" fill="#7d1f2a"/><rect x="231" y="126" width="5" height="16" fill="#7d1f2a"/>
-      </g>
-      <path d="M210 74 V54" stroke="#7a5418" stroke-width="2"/><circle cx="210" cy="51" r="4" fill="#c63a45"/>
-      <!-- marigold toran swags -->
-      <g fill="none" stroke-linecap="round">
-        <path d="M70 160 Q110 200 150 168 Q180 196 210 168 Q240 196 270 168 Q310 200 350 160" stroke="#e8791c" stroke-width="11" stroke-dasharray="0 10.5"/>
-        <path d="M70 160 Q110 200 150 168 Q180 196 210 168 Q240 196 270 168 Q310 200 350 160" stroke="#f7b733" stroke-width="7" stroke-dasharray="0 10.5"/>
-        <path d="M0 52 Q35 80 70 54 Q105 80 140 54 Q175 80 210 54 Q245 80 280 54 Q315 80 350 54 Q385 80 420 52" stroke="#e8791c" stroke-width="10" stroke-dasharray="0 10"/>
-        <path d="M0 52 Q35 80 70 54 Q105 80 140 54 Q175 80 210 54 Q245 80 280 54 Q315 80 350 54 Q385 80 420 52" stroke="#f7d04a" stroke-width="6" stroke-dasharray="0 10"/>
-      </g>
-      <g fill="#3d6b4a"><path d="M66 158 l-8 -6 l10 0z M354 158 l8 -6 l-10 0z M206 166 l4 -8 l4 8z"/></g>
-      <!-- steps -->
-      <rect x="0" y="704" width="420" height="56" fill="#d8bd86"/>
-      <rect x="0" y="704" width="420" height="5" fill="url(#gGold)"/>
-      <rect x="0" y="730" width="420" height="3" fill="#b98a2e" opacity=".6"/>
-      <!-- rangoli on floor -->
-      <g transform="translate(210 736)" opacity=".9">
-        <ellipse rx="58" ry="12" fill="none" stroke="#c63a45" stroke-width="2"/>
-        <ellipse rx="42" ry="8" fill="none" stroke="#e8791c" stroke-width="2" stroke-dasharray="2 4"/>
-        <ellipse rx="22" ry="4.6" fill="#f7b733"/>
-      </g>
-    </svg>
 
     <!-- hanging bells with marigold garlands -->
     <div class="hanging" style="left:9%;--len:110px"><div class="string"></div><svg viewBox="0 0 40 64"><use href="#bell"/></svg></div>
@@ -520,14 +614,9 @@ footer.block{padding-bottom:50px}
     <div class="hanging" style="right:24%;--len:46px"><div class="string"></div><svg viewBox="0 0 40 64"><use href="#bell"/></svg></div>
     <div class="hanging" style="right:9%;--len:110px"><div class="string"></div><svg viewBox="0 0 40 64"><use href="#bell"/></svg></div>
 
-    <svg class="plant left" viewBox="0 0 120 200" aria-hidden="true"><use href="#plant"/></svg>
-    <svg class="plant right" viewBox="0 0 120 200" aria-hidden="true"><use href="#plant"/></svg>
-    <svg class="peacock left" viewBox="0 0 220 200" aria-hidden="true"><use href="#peacock"/></svg>
-    <svg class="peacock right" viewBox="0 0 220 200" aria-hidden="true"><use href="#peacock"/></svg>
 
     <div class="hero-content">
       <p class="shloka" lang="sa">॥ श्री गणेशाय नमः ॥</p>
-      <svg class="ganesha" viewBox="0 0 200 232" role="img" aria-label="Lord Ganesha"><use href="#ganesha"/></svg>
       <div class="hero-title">
         <div class="h-display">Shubh Vivah</div>
         <p>With the blessings of Lord Ganesha</p>
@@ -542,36 +631,15 @@ footer.block{padding-bottom:50px}
 
   <!-- ================= 2. Scroll / invitation ================= -->
   <section class="unveil" id="unveil" aria-label="Invitation">
-    <svg class="corner tl" viewBox="0 0 120 120" aria-hidden="true"><use href="#rose"/></svg>
-    <svg class="corner tr" viewBox="0 0 120 120" aria-hidden="true"><use href="#rose"/></svg>
-    <svg class="corner bl" viewBox="0 0 120 120" aria-hidden="true"><use href="#rose"/></svg>
-    <svg class="corner br" viewBox="0 0 120 120" aria-hidden="true"><use href="#rose"/></svg>
 
-    <svg class="monogram reveal" viewBox="0 0 160 160" role="img" aria-label="Saurabh and Mayuri monogram">
-      <circle cx="80" cy="80" r="74" fill="none" stroke="#b98a2e" stroke-width="1.4"/>
-      <circle cx="80" cy="80" r="68" fill="none" stroke="#b98a2e" stroke-width=".7" stroke-dasharray="2 4"/>
-      <g fill="#4f7d4f">
-        <ellipse cx="22" cy="100" rx="9" ry="3.4" transform="rotate(-62 22 100)"/><ellipse cx="18" cy="80" rx="9" ry="3.4" transform="rotate(-88 18 80)"/><ellipse cx="22" cy="60" rx="9" ry="3.4" transform="rotate(-116 22 60)"/>
-        <ellipse cx="138" cy="100" rx="9" ry="3.4" transform="rotate(62 138 100)"/><ellipse cx="142" cy="80" rx="9" ry="3.4" transform="rotate(88 142 80)"/><ellipse cx="138" cy="60" rx="9" ry="3.4" transform="rotate(116 138 60)"/>
-      </g>
-      <circle cx="80" cy="6" r="3" fill="#c63a45"/><circle cx="80" cy="154" r="3" fill="#c63a45"/>
-      <text x="58" y="98" text-anchor="middle" font-family="Cinzel, serif" font-size="50" fill="#7d1f2a">S</text>
-      <text x="104" y="98" text-anchor="middle" font-family="Cinzel, serif" font-size="50" fill="#7d1f2a">M</text>
-      <path d="M80 48 V112" stroke="#b98a2e" stroke-width="1.2"/>
-      <circle cx="80" cy="80" r="3" fill="#b98a2e"/>
-    </svg>
+    <div class="monogram reveal" role="img" aria-label="Saurabh and Mayuri monogram"><img src="monogram.png" alt=""></div>
     <p class="names-small reveal">Saurabh &amp; Mayuri</p>
 
     <button class="scroll reveal" id="scroll" aria-expanded="false" aria-controls="scroll-paper" aria-label="Tap the scroll to open the invitation">
-      <div class="rod top"><i></i><i></i></div>
+      <div class="rod top"><i></i><span class="shine"></span><i></i></div>
       <div class="paper" id="scroll-paper">
-        <div class="paper-inner inv">
-          <svg class="monogram" viewBox="0 0 160 160" aria-hidden="true">
-            <circle cx="80" cy="80" r="74" fill="none" stroke="#b98a2e" stroke-width="1.4"/>
-            <text x="58" y="98" text-anchor="middle" font-family="Cinzel, serif" font-size="50" fill="#7d1f2a">S</text>
-            <text x="104" y="98" text-anchor="middle" font-family="Cinzel, serif" font-size="50" fill="#7d1f2a">M</text>
-            <path d="M80 48 V112" stroke="#b98a2e" stroke-width="1.2"/>
-          </svg>
+        <div class="paper-inner inv"><span class="mandala tl"></span><span class="mandala tr"></span>
+          <div class="monogram" aria-hidden="true"><img src="monogram.png" alt=""></div>
           <span class="label">Together with their families</span>
           <h1 class="h-display">Wedding Invitation</h1>
           <svg class="divider" viewBox="0 0 240 30" aria-hidden="true"><use href="#flourish"/></svg>
@@ -595,6 +663,7 @@ footer.block{padding-bottom:50px}
             <div class="side" id="wedding-weekday">Tuesday</div>
           </div>
           <div class="year">2027</div>
+          <div class="muhurta">Muhurta &middot; 4:40 PM</div>
 
           <div class="venue">
             <span class="label">Venue</span>
@@ -608,17 +677,20 @@ footer.block{padding-bottom:50px}
           </div>
         </div>
       </div>
-      <div class="rod bottom"><i></i><i></i></div>
+      <div class="rod bottom"><i></i><span class="shine"></span><i></i></div>
       <span class="ribbon" aria-hidden="true"></span>
-      <span class="seal" aria-hidden="true">S&amp;M</span>
+      <span class="seal" aria-hidden="true"><img src="monogram-gold.png" alt=""></span>
+      <span class="tassel l" aria-hidden="true"></span><span class="tassel r" aria-hidden="true"></span>
     </button>
     <p class="tap reveal" id="tap-hint">Tap the scroll to open</p>
   </section>
 
   <!-- ================= 3. Revealed after opening ================= -->
   <div id="after" hidden>
+    <div class="folk-band" aria-hidden="true"></div>
     <section class="block" id="events" aria-labelledby="events-title">
       <header class="reveal">
+        <svg class="lotus-row" viewBox="0 0 160 140" aria-hidden="true"><use href="#lotus"/></svg>
         <span class="label">Join us for</span>
         <h2 class="h-display" id="events-title">The Celebrations</h2>
         <svg class="divider" viewBox="0 0 240 30" aria-hidden="true"><use href="#flourish"/></svg>
@@ -627,7 +699,8 @@ footer.block{padding-bottom:50px}
       <div class="events" id="event-list"></div>
     </section>
 
-    <section class="block" aria-labelledby="count-title">
+    <div class="folk-band" aria-hidden="true"></div>
+    <section class="block green" aria-labelledby="count-title">
       <header class="reveal">
         <span class="label">Counting down to</span>
         <h2 class="h-display" id="count-title">The Big Day</h2>
@@ -639,16 +712,15 @@ footer.block{padding-bottom:50px}
         <div><b data-u="s">0</b><small>Secs</small></div>
       </div>
       <div class="venue-card reveal">
-        <span class="label">All celebrations at</span>
-        <strong>Uttarbhartiya Sangh Hall</strong>
-        <div style="margin-top:12px">
-          <a class="btn" id="map-link" target="_blank" rel="noopener">Get Directions</a>
-          <a class="btn" id="ics-all" href="#" role="button">Save all events</a>
-        </div>
+        <span class="label">Where to find us</span>
+        <div id="venue-list" class="venue-list"></div>
+        <div style="margin-top:14px"><a class="btn solid" id="ics-all" href="#" role="button">Save all events</a></div>
       </div>
     </section>
 
+    <div class="folk-band" aria-hidden="true"></div>
     <footer class="block">
+      <span class="mandala tl" aria-hidden="true"></span><span class="mandala tr" aria-hidden="true"></span>
       <svg class="elephants reveal" viewBox="0 0 340 140" aria-hidden="true">
         <use href="#elephant" x="0" y="0" width="150" height="132"/>
         <g transform="translate(340 0) scale(-1 1)"><use href="#elephant" x="0" y="0" width="150" height="132"/></g>
@@ -657,6 +729,7 @@ footer.block{padding-bottom:50px}
       <p class="closing reveal">Your presence and blessings will make our celebration complete.</p>
       <div class="signature reveal">Saurabh &amp; Mayuri</div>
       <p class="label hashtag reveal">#SaurabhWedsMayuri</p>
+      <div class="water" aria-hidden="true"></div>
     </footer>
   </div>
 </div>
@@ -667,29 +740,68 @@ footer.block{padding-bottom:50px}
 /* =====================================================================
    EDIT YOUR DETAILS HERE
    Times are local time in India (IST, +05:30).
+   "end" is only used for calendar entries; events that run "onwards"
+   have an estimated end time.
    ===================================================================== */
+const VENUES = {
+  parle:  { name: "Hotel Parle International", map: "Hotel Parle International",
+            url: "https://www.google.com/maps/place/Hotel+Parle+International/@19.1011557,72.8425177,17z/data=!3m1!4b1!4m9!3m8!1s0x3be7c9b6ca337023:0xcf33641afd9a960d!5m2!4m1!1i2!8m2!3d19.1011506!4d72.8450926!16s%2Fg%2F1tf6q7rf" },
+  hall:   { name: "Uttarbhartiya Sangh Hall",  map: "Uttar Bharatiya Sangh Bhavan",
+            url: "https://www.google.com/maps/place/Uttar+Bharatiya+Sangh+Bhavan/@19.0706867,72.8470353,17z/data=!3m1!4b1!4m6!3m5!1s0x3be7c91d2d75f033:0x195af96ef3ccd23d!8m2!3d19.0706816!4d72.8496102!16s%2Fg%2F11gcdt7ktc" },
+  home:   { name: "Residence",                 note: "Address shared personally", map: null }
+};
+
 const WEDDING = {
   couple: "Saurabh & Mayuri",
-  venue: "Uttarbhartiya Sangh Hall",
-  mapQuery: "Uttarbhartiya Sangh Hall",
   tz: "+05:30",
-  main: { start: "2027-02-16T11:00", end: "2027-02-16T15:00" },
+  main: { start: "2027-02-16T16:40", end: "2027-02-16T19:30", venue: "hall" },
   events: [
-    { name: "Haldi", start: "2027-02-14T10:00", end: "2027-02-14T13:00", art: "umbrella", accent: "#c98a0c",
-      description: "A morning of turmeric, laughter and golden blessings for the bride and groom.",
-      theme: "Sunshine Yellow", swatches: ["#f2b21c", "#f7d774", "#e8791c", "#fff4cf"] },
-    { name: "Mehendi", start: "2027-02-14T16:00", end: "2027-02-14T20:00", art: "pomegranate", accent: "#3d6b4a",
-      description: "Henna, folk songs and sweet treats as the bride's hands are adorned with love.",
-      theme: "Leaf Green & Rose", swatches: ["#3d6b4a", "#8fb573", "#e0718b", "#f7e7c4"] },
-    { name: "Sangeet", start: "2027-02-15T19:00", end: "2027-02-15T23:00", art: "gramophone", accent: "#1d5f66",
-      description: "An evening of music, dance and a few surprise performances from the families.",
-      theme: "Peacock Blue & Gold", swatches: ["#1d5f66", "#1b3f7a", "#b98a2e", "#e9cd84"] },
-    { name: "Wedding", start: "2027-02-16T11:00", end: "2027-02-16T15:00", art: "lotus", accent: "#7d1f2a",
-      description: "Saurabh and Mayuri take their seven vows before the sacred fire. Lunch to follow.",
-      theme: "Royal Red & Gold", swatches: ["#7d1f2a", "#c63a45", "#b98a2e", "#f7e3a1"] },
-    { name: "Reception", start: "2027-02-16T19:30", end: "2027-02-16T23:00", art: "elephant", accent: "#8a4a6b",
+    { name: "Haldi", start: "2027-02-14T11:30", end: "2027-02-14T14:00", time: "11:30 AM – 2:00 PM",
+      venue: "parle", note: "Lunch included", art: "umbrella", accent: "#c98a0c",
+      description: "Turmeric, laughter and golden blessings for the bride and groom, followed by lunch.",
+      dress: "Yellow ethnic wear", swatches: ["#f2b21c", "#f7d774", "#ffe9a3", "#e8a317"],
+      people: [
+        { g: "f", o: "lehenga", c: "#f2c230", a: "#e8791c", skin: "#e0ac69", garland: true },
+        { g: "m", o: "kurta", c: "#f7d04a", a: "#c98a0c", pants: "#fff8e6", skin: "#c68642", garland: true }
+      ] },
+    { name: "Cocktail Party", start: "2027-02-14T18:00", end: "2027-02-14T23:00", time: "6:00 PM – 11:00 PM",
+      venue: "parle", note: "Dinner included", art: "gramophone", accent: "#5b3a8c",
+      description: "An evening of music, dancing and a little sparkle, with dinner.",
+      dress: "Indo-western with shimmer — black, red, green, purple, lilac or blue",
+      swatches: ["#111111", "#b3202f", "#1f6b45", "#6b3fa0", "#b9a3d9", "#1f4f8f"],
+      people: [
+        { g: "f", o: "gown", c: "#6b3fa0", a: "#d8c6f0", skin: "#f1c27d", shimmer: true },
+        { g: "m", o: "indowestern", c: "#1b1b1f", a: "#c9a34a", pants: "#1b1b1f", skin: "#e0ac69", shimmer: true },
+        { g: "f", o: "gown", c: "#b3202f", a: "#f2a3b5", skin: "#c68642", shimmer: true, hair: "bun" }
+      ] },
+    { name: "Mehendi", start: "2027-02-15T15:00", end: "2027-02-15T19:00", time: "3:00 PM onwards",
+      venue: "home", note: "Girls only", girlsOnly: true, art: "pomegranate", accent: "#3d6b4a",
+      description: "An afternoon of henna, songs and sweet treats, just for the girls.",
+      dress: "Ethnic wear in green, brown or red", swatches: ["#2f6b3a", "#7a4a2a", "#b3202f"],
+      people: [
+        { g: "f", o: "lehenga", c: "#2f6b3a", a: "#b3202f", skin: "#e0ac69", henna: true },
+        { g: "f", o: "anarkali", c: "#7a4a2a", a: "#e9cd84", skin: "#f1c27d", henna: true, hair: "bun" },
+        { g: "f", o: "saree", c: "#b3202f", a: "#2f6b3a", skin: "#c68642", henna: true }
+      ] },
+    { name: "Wedding", start: "2027-02-16T16:40", end: "2027-02-16T19:30", time: "Muhurta 4:40 PM",
+      venue: "hall", art: "lotus", accent: "#7d1f2a",
+      description: "Saurabh and Mayuri take their seven vows before the sacred fire at the auspicious muhurta.",
+      dress: "Sarees, anarkalis, kurtas, pathanis and Modi jackets", swatches: [],
+      people: [
+        { g: "f", o: "saree", c: "#c2185b", a: "#e9cd84", skin: "#e0ac69" },
+        { g: "m", o: "modi", c: "#f3ead6", a: "#7d1f2a", pants: "#f3ead6", skin: "#c68642" },
+        { g: "f", o: "anarkali", c: "#1d6f6a", a: "#e9cd84", skin: "#f1c27d", hair: "bun" },
+        { g: "m", o: "pathani", c: "#d9cbb0", a: "#8a6a3e", pants: "#d9cbb0", skin: "#e0ac69", beard: true }
+      ] },
+    { name: "Reception", start: "2027-02-16T20:00", end: "2027-02-16T23:30", time: "8:00 PM onwards",
+      venue: "hall", art: "elephant", accent: "#1f3f6b",
       description: "Dinner and celebration as we welcome the newlyweds for the very first time.",
-      theme: "Pastel Ivory & Blush", swatches: ["#f7efe1", "#f2c6cf", "#c9a7b8", "#b98a2e"] }
+      dress: "Suits, bandgalas and evening wear", swatches: [],
+      people: [
+        { g: "m", o: "suit", c: "#1f2f4f", a: "#ffffff", pants: "#1f2f4f", skin: "#e0ac69" },
+        { g: "f", o: "saree", c: "#e8c6cf", a: "#c9a34a", skin: "#f1c27d", shimmer: true, hair: "bun" },
+        { g: "m", o: "bandgala", c: "#efe6d2", a: "#b98a2e", pants: "#2a2a2a", skin: "#c68642" }
+      ] }
   ]
 };
 /* ===================================================================== */
@@ -699,13 +811,14 @@ const toDate = local => new Date(local + ":00" + WEDDING.tz);
 const utcStamp = d => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
 const fmtDay = d => d.toLocaleDateString("en-GB", { weekday: "long", timeZone: "Asia/Kolkata" });
 const fmtDate = d => d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
-const fmtTime = d => d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" });
+const venueOf = key => VENUES[key];
+const mapUrl = v => !v ? null : v.url ? v.url : v.map ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(v.map) : null;
 
-function gcalLink(title, start, end, details) {
+function gcalLink(title, start, end, details, location) {
   const p = new URLSearchParams({
     action: "TEMPLATE", text: title,
     dates: utcStamp(toDate(start)) + "/" + utcStamp(toDate(end)),
-    details: details || "", location: WEDDING.venue
+    details: details || "", location: location || ""
   });
   return "https://calendar.google.com/calendar/render?" + p.toString();
 }
@@ -716,7 +829,7 @@ function icsFor(list) {
   list.forEach((e, i) => lines.push(
     "BEGIN:VEVENT", "UID:sm-" + i + "-" + e.start.replace(/\D/g, "") + "@invite",
     "DTSTAMP:" + now, "DTSTART:" + utcStamp(toDate(e.start)), "DTEND:" + utcStamp(toDate(e.end)),
-    "SUMMARY:" + esc(e.title), "DESCRIPTION:" + esc(e.details || ""), "LOCATION:" + esc(WEDDING.venue), "END:VEVENT"));
+    "SUMMARY:" + esc(e.title), "DESCRIPTION:" + esc(e.details || ""), "LOCATION:" + esc(e.location || ""), "END:VEVENT"));
   lines.push("END:VCALENDAR");
   return lines.join("\r\n");
 }
@@ -730,41 +843,219 @@ function downloadIcs(list, filename) {
 
 /* ---- main invitation calendar + weekday ---- */
 const mainTitle = "Wedding of " + WEDDING.couple;
+const mainVenue = venueOf(WEDDING.main.venue).name;
 $("#wedding-weekday").textContent = fmtDay(toDate(WEDDING.main.start));
-$("#gcal-main").href = gcalLink(mainTitle, WEDDING.main.start, WEDDING.main.end, "We would love to celebrate with you.");
+$("#gcal-main").href = gcalLink(mainTitle, WEDDING.main.start, WEDDING.main.end, "Muhurta at 4:40 PM. We would love to celebrate with you.", mainVenue);
 $("#ics-main").addEventListener("click", e => { e.preventDefault(); e.stopPropagation();
-  downloadIcs([{ title: mainTitle, start: WEDDING.main.start, end: WEDDING.main.end }], "saurabh-mayuri-wedding.ics"); });
+  downloadIcs([{ title: mainTitle, start: WEDDING.main.start, end: WEDDING.main.end, location: mainVenue }], "saurabh-mayuri-wedding.ics"); });
 $("#gcal-main").addEventListener("click", e => e.stopPropagation());
-$("#map-link").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(WEDDING.mapQuery);
+
+/* ---- outfit caricatures (drawn in SVG) ---- */
+const HAIR = "#2b1b17", HAIR_HI = "#5a3a2e";
+function hairBack(p) {
+  if (p.g !== "f") return "";
+  if (p.hair === "bun")   // big bun wrapped with a jasmine gajra
+    return `<circle cx="50" cy="15" r="12.5" fill="${HAIR}"/><path d="M41 9 C46 6 54 6 59 9" stroke="${HAIR_HI}" stroke-width="1.4" fill="none"/>
+      <path d="M37 18 Q50 31 63 18" stroke="#fffdf5" stroke-width="4.4" stroke-dasharray="0 5" stroke-linecap="round" fill="none"/>
+      <path d="M37 18 Q50 31 63 18" stroke="#e9e3c8" stroke-width="1.6" stroke-dasharray="0 5" stroke-linecap="round" fill="none"/>`;
+  // long flowing hair falling past the shoulders
+  return `<path d="M27 40 C22 11 78 11 73 40 C77 62 80 92 76 114 C71 119 65 114 63 106 L61 72 L39 72 L37 106 C35 114 29 119 24 114 C20 92 23 62 27 40Z" fill="${HAIR}"/>
+    <path d="M26 60 C25 80 25 96 27 110 M74 60 C75 80 75 96 73 110" stroke="${HAIR_HI}" stroke-width="1.3" fill="none" stroke-linecap="round"/>`;
+}
+function sparkles(n, x0, y0, w, h) {
+  let s = "";
+  for (let i = 0; i < n; i++) {
+    const x = x0 + ((i * 37) % w), y = y0 + ((i * 53) % h);
+    s += `<path d="M${x} ${y - 2.4}L${x + .7} ${y - .7}L${x + 2.4} ${y}L${x + .7} ${y + .7}L${x} ${y + 2.4}L${x - .7} ${y + .7}L${x - 2.4} ${y}L${x - .7} ${y - .7}Z" class="spk" style="animation-delay:${((i * 0.37) % 2).toFixed(2)}s" fill="#fff" opacity=".85"/>`;
+  }
+  return s;
+}
+function arms(sleeve, skin, henna, len) {
+  const y2 = 112 + (len || 0);
+  const hand = (x) => `<circle cx="${x}" cy="${y2 + 4}" r="4.6" fill="${skin}"/>` +
+    (henna ? `<circle cx="${x}" cy="${y2 + 4}" r="2.4" fill="none" stroke="#8a3b12" stroke-width="1"/><circle cx="${x}" cy="${y2 + 4}" r=".8" fill="#8a3b12"/>` : "");
+  return `<path d="M37 74 L29 ${y2}" stroke="${skin}" stroke-width="8" stroke-linecap="round"/>
+    <path d="M63 74 L71 ${y2}" stroke="${skin}" stroke-width="8" stroke-linecap="round"/>
+    <path d="M37 74 L${sleeve.long ? 29 : 34} ${sleeve.long ? y2 - 2 : 88}" stroke="${sleeve.c}" stroke-width="9.5" stroke-linecap="round"/>
+    <path d="M63 74 L${sleeve.long ? 71 : 66} ${sleeve.long ? y2 - 2 : 88}" stroke="${sleeve.c}" stroke-width="9.5" stroke-linecap="round"/>
+    ${hand(29)}${hand(71)}`;
+}
+function face(p) {
+  const f = p.g === "f";
+  let s = `<rect x="45" y="56" width="10" height="12" fill="${p.skin}"/>`;
+
+  s += `<circle cx="50" cy="40" r="20" fill="${p.skin}"/>`;
+  s += `<ellipse cx="29.5" cy="42" rx="3" ry="4.4" fill="${p.skin}"/><ellipse cx="70.5" cy="42" rx="3" ry="4.4" fill="${p.skin}"/>`;
+  if (f) {
+    // centre-parted front hair framing the face
+    s += `<path d="M28 46 C24 22 38 13 50 16 C62 13 76 22 72 46 C70 36 64 28 54 27 C52 29 51 31 50 33 C49 31 48 29 46 27 C36 28 30 36 28 46Z" fill="${HAIR}"/>`;
+    s += `<path d="M36 22 C42 17 48 17 49 20" stroke="${HAIR_HI}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+    if (p.hair !== "bun") s += `<path d="M28.5 38 C25 52 26 64 31 72 C33.5 64 33.5 52 33 41Z" fill="${HAIR}"/><path d="M71.5 38 C75 52 74 64 69 72 C66.5 64 66.5 52 67 41Z" fill="${HAIR}"/>`;
+    s += `<circle cx="29.5" cy="50" r="2.4" fill="#e9cd84"/><circle cx="70.5" cy="50" r="2.4" fill="#e9cd84"/>`;
+    s += `<circle cx="50" cy="35.5" r="1.6" fill="#c0283c"/>`;
+  } else {
+    if (["modi", "bandgala", "pathani"].includes(p.o)) {
+      // neat side parting
+      s += `<path d="M28 43 C25 20 40 11 54 12 C69 13 77 24 72 43 C70 32 64 26 56 25 C46 27 38 27 33 31 C30 34 29 38 28 43Z" fill="${HAIR}"/>`;
+      s += `<path d="M40 16 C44 20 46 24 47 26.5" stroke="${HAIR_HI}" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
+    } else {
+      // voluminous quiff
+      s += `<path d="M28 43 C24 20 36 9 52 10 C68 10 78 22 72 43 C71 34 67 29 61 28 C55 31 45 31 39 28 C34 30 30 35 28 43Z" fill="${HAIR}"/>`;
+      s += `<path d="M34 17 C40 3 62 2 70 15 C62 10 50 10 34 17Z" fill="${HAIR}"/>`;
+      s += `<path d="M44 9 C52 6 60 8 64 12" stroke="${HAIR_HI}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+    }
+    s += `<path d="M28 38 L32.5 38 L32.5 50 L29 47Z M72 38 L67.5 38 L67.5 50 L71 47Z" fill="${HAIR}"/>`;
+    if (p.beard) s += `<path d="M34 46 C36 60 44 62 50 62 C56 62 64 60 66 46 C62 54 56 56 50 56 C44 56 38 54 34 46Z" fill="${HAIR}" opacity=".85"/>`;
+    s += `<path d="M44 49 Q50 46 56 49" stroke="${HAIR}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  }
+  s += `<ellipse cx="43" cy="41" rx="1.9" ry="2.3" fill="#2b1b17"/><ellipse cx="57" cy="41" rx="1.9" ry="2.3" fill="#2b1b17"/>
+    <circle cx="43.6" cy="40.3" r=".6" fill="#fff"/><circle cx="57.6" cy="40.3" r=".6" fill="#fff"/>
+    <path d="M45 ${f ? 50 : 52} Q50 ${f ? 54.5 : 56} 55 ${f ? 50 : 52}" stroke="#7a2a2a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <circle cx="37.5" cy="47" r="3" fill="#f08a9a" opacity=".45"/><circle cx="62.5" cy="47" r="3" fill="#f08a9a" opacity=".45"/>`;
+  return s;
+}
+function outfit(p) {
+  const c = p.c, a = p.a;
+  const feet = `<ellipse cx="42" cy="195" rx="6" ry="3" fill="#3a2418"/><ellipse cx="58" cy="195" rx="6" ry="3" fill="#3a2418"/>`;
+  const pants = (col, top) => `<path d="M39 ${top} L49 ${top} L48 193 L41 193Z M51 ${top} L61 ${top} L59 193 L52 193Z" fill="${col}"/>`;
+  switch (p.o) {
+    case "lehenga": return feet +
+      `<path d="M38 98 L62 98 L84 192 Q50 199 16 192Z" fill="${c}"/>
+       <path d="M18 186 Q50 194 82 186" stroke="${a}" stroke-width="4" fill="none"/><path d="M27 150 Q50 156 73 150" stroke="${a}" stroke-width="1.5" fill="none" stroke-dasharray="2 3"/>
+       <path d="M37 70 L63 70 L61 96 L39 96Z" fill="${a}"/>` +
+      arms({ c: a }, p.skin, p.henna) +
+      `<path d="M36 72 C46 88 58 104 70 110 L66 118 C54 110 42 94 33 80Z" fill="${a}" opacity=".75"/>`;
+    case "anarkali": return feet +
+      `<path d="M38 70 L62 70 L64 96 L86 186 Q50 196 14 186 L36 96Z" fill="${c}"/>
+       <path d="M16 182 Q50 192 84 182" stroke="${a}" stroke-width="4" fill="none"/><path d="M36 96 Q50 100 64 96" stroke="${a}" stroke-width="3" fill="none"/>
+       <path d="M44 70 L50 80 L56 70" stroke="${a}" stroke-width="2" fill="none"/>` +
+      arms({ c: c, long: true }, p.skin, p.henna) +
+      `<path d="M62 72 C70 96 74 130 70 168 L64 168 C66 132 62 100 57 78Z" fill="${a}" opacity=".7"/>`;
+    case "saree": return feet +
+      `<path d="M38 96 L62 96 L70 192 L30 192Z" fill="${c}"/>
+       <path d="M44 120 L42 192 M50 120 L50 192 M56 120 L58 192" stroke="rgba(0,0,0,.15)" stroke-width="1.4"/>
+       <path d="M31 186 L69 186" stroke="${a}" stroke-width="4"/>
+       <rect x="40" y="88" width="20" height="9" fill="${p.skin}"/>
+       <path d="M38 70 L62 70 L61 90 L39 90Z" fill="${a}"/>` +
+      arms({ c: a }, p.skin, p.henna) +
+      `<path d="M63 70 L40 100 L37 118 L60 96 L66 76Z" fill="${c}"/><path d="M40 100 L37 118" stroke="${a}" stroke-width="3"/>
+       <path d="M63 70 C72 92 76 130 74 170 L68 170 C70 132 66 98 58 78Z" fill="${c}" opacity=".9"/><path d="M74 170 L68 170" stroke="${a}" stroke-width="3"/>`;
+    case "gown": return feet +
+      `<path d="M40 98 L60 98 L80 192 Q50 198 20 192Z" fill="${c}"/>
+       <path d="M38 70 L62 70 L60 100 L40 100Z" fill="${c}"/><path d="M38 70 L62 70" stroke="${a}" stroke-width="3"/>` +
+      arms({ c: p.skin }, p.skin, false) +
+      `<path d="M36 72 C30 100 26 130 30 160 L36 158 C34 130 38 100 42 78Z" fill="${a}" opacity=".55"/>`;
+    case "kurta": case "pathani": return feet + pants(p.pants, 130) +
+      `<path d="M36 70 L64 70 L${p.o === "pathani" ? 66 : 69} 154 L${p.o === "pathani" ? 34 : 31} 154Z" fill="${c}"/>
+       <path d="M50 70 L50 104" stroke="${a}" stroke-width="1.6"/><circle cx="50" cy="80" r="1.3" fill="${a}"/><circle cx="50" cy="88" r="1.3" fill="${a}"/><circle cx="50" cy="96" r="1.3" fill="${a}"/>
+       ${p.o === "pathani" ? `<path d="M42 68 L50 76 L58 68" stroke="${a}" stroke-width="2" fill="none"/><rect x="38" y="118" width="8" height="10" rx="1" fill="none" stroke="${a}" stroke-width="1"/>` : `<rect x="44" y="66" width="12" height="5" rx="1" fill="${c}" stroke="${a}" stroke-width="1"/>`}` +
+      arms({ c: c, long: true }, p.skin, false);
+    case "modi": return feet + pants(p.pants, 130) +
+      `<path d="M36 70 L64 70 L68 152 L32 152Z" fill="${c}"/>` +
+      arms({ c: c, long: true }, p.skin, false) +
+      `<path d="M37 70 L45 70 L50 82 L55 70 L63 70 L64 128 L36 128Z" fill="${a}"/>
+       <circle cx="50" cy="94" r="1.5" fill="#e9cd84"/><circle cx="50" cy="104" r="1.5" fill="#e9cd84"/><circle cx="50" cy="114" r="1.5" fill="#e9cd84"/>
+       <path d="M40 90 L46 90" stroke="#e9cd84" stroke-width="1.5"/><rect x="44" y="66" width="12" height="5" rx="1" fill="${a}"/>`;
+    case "suit": return feet + pants(p.pants, 128) +
+      `<path d="M36 70 L64 70 L65 136 L35 136Z" fill="${c}"/>
+       <path d="M43 70 L50 98 L57 70Z" fill="${a}"/><path d="M48 76 L50 96 L52 76 L50 73Z" fill="#7d1f2a"/>
+       <path d="M43 70 L46 92 L50 98 M57 70 L54 92 L50 98" stroke="rgba(255,255,255,.25)" stroke-width="1.4" fill="none"/>
+       <circle cx="50" cy="110" r="1.4" fill="#111"/><circle cx="50" cy="120" r="1.4" fill="#111"/><path d="M38 84 L44 84" stroke="#fff" stroke-width="2"/>` +
+      arms({ c: c, long: true }, p.skin, false);
+    case "bandgala": return feet + pants(p.pants, 128) +
+      `<path d="M36 70 L64 70 L65 138 L35 138Z" fill="${c}"/><rect x="43" y="65" width="14" height="7" rx="2" fill="${c}" stroke="${a}" stroke-width="1.2"/>
+       <path d="M50 72 L50 138" stroke="rgba(0,0,0,.18)" stroke-width="1"/>
+       <circle cx="50" cy="80" r="1.6" fill="${a}"/><circle cx="50" cy="90" r="1.6" fill="${a}"/><circle cx="50" cy="100" r="1.6" fill="${a}"/><circle cx="50" cy="110" r="1.6" fill="${a}"/><circle cx="50" cy="120" r="1.6" fill="${a}"/>
+       <path d="M38 86 L44 86" stroke="${a}" stroke-width="1.5"/>` +
+      arms({ c: c, long: true }, p.skin, false);
+    case "indowestern": return feet + pants(p.pants, 130) +
+      `<path d="M36 70 L64 70 L67 160 L48 148 L33 156Z" fill="${c}"/>
+       <path d="M44 70 L58 150" stroke="${a}" stroke-width="2"/><rect x="43" y="65" width="14" height="7" rx="2" fill="${c}" stroke="${a}" stroke-width="1.2"/>
+       <circle cx="49" cy="86" r="1.4" fill="${a}"/><circle cx="52" cy="102" r="1.4" fill="${a}"/><circle cx="55" cy="118" r="1.4" fill="${a}"/>` +
+      arms({ c: c, long: true }, p.skin, false);
+  }
+  return "";
+}
+function person(p, x, i) {
+  let s = `<g transform="translate(${x} 0)"><ellipse class="shadow" cx="50" cy="196" rx="30" ry="4" fill="rgba(60,30,0,.15)"/><g class="fig" style="--i:${i}">`;
+  s += hairBack(p) + outfit(p) + face(p);
+  if (p.garland) s += `<path d="M38 70 Q50 100 62 70" stroke="#e8791c" stroke-width="6" stroke-dasharray="0 6" stroke-linecap="round" fill="none"/><path d="M38 70 Q50 100 62 70" stroke="#f7d04a" stroke-width="3" stroke-dasharray="0 6" stroke-linecap="round" fill="none"/>`;
+  if (p.shimmer) s += sparkles(9, 26, 76, 48, 110);
+  return s + "</g></g>";
+}
+function scene(people) {
+  const w = people.length * 92 + 8;
+  return `<svg class="people" viewBox="0 0 ${w} 202" role="img" aria-label="Guests dressed for the event">` +
+    people.map((p, i) => person(p, 4 + i * 92, i)).join("") + "</svg>";
+}
+
+/* ---- ambient particles per event ---- */
+const FX = {
+  umbrella:    { type: "petal", colors: ["#f2b21c", "#e8791c", "#ffd34d"] },        // Haldi: marigold petals
+  gramophone:  { type: "spark", colors: ["#ffffff", "#e9cd84", "#b9a3d9", "#6b3fa0"] }, // Cocktail: rising sparkles
+  pomegranate: { type: "petal", colors: ["#3d6b4a", "#7aa65a", "#b3202f"] },        // Mehendi: leaves
+  lotus:       { type: "petal", colors: ["#c2185b", "#e0405a", "#f28aa0"] },        // Wedding: rose petals
+  elephant:    { type: "glow",  colors: ["#f3d38a", "#fff3c6", "#e9cd84"] }         // Reception: twinkling lights
+};
+function ambient(art) {
+  const fx = FX[art]; if (!fx) return "";
+  let s = `<div class="ambient ${fx.type}" aria-hidden="true">`;
+  for (let k = 0; k < 18; k++) {
+    s += `<i style="--x:${(k * 83) % 100}%;--y:${(k * 47) % 92}%;--s:${6 + (k * 5) % 8}px;--c:${fx.colors[k % fx.colors.length]};` +
+         `--d:${7 + (k * 3) % 6}s;--delay:${-(k * 0.9).toFixed(1)}s;--sx:${(k % 2 ? 1 : -1) * (20 + (k * 7) % 30)}px"></i>`;
+  }
+  return s + "</div>";
+}
 
 /* ---- event cards ---- */
 const list = $("#event-list");
-WEDDING.events.forEach((ev, i) => {
-  const s = toDate(ev.start);
+WEDDING.events.forEach(ev => {
+  const s = toDate(ev.start), v = venueOf(ev.venue), map = mapUrl(v);
   const card = document.createElement("article");
-  card.className = "card reveal";
+  card.className = "card reveal" + (ev.girlsOnly ? " girls-only" : "");
   card.style.setProperty("--accent", ev.accent);
   card.innerHTML = `
+    ${ambient(ev.art)}<span class="card-band top"></span><span class="card-band bottom"></span>
     <svg class="flower a" viewBox="0 0 120 120" aria-hidden="true"><use href="#rose"/></svg>
     <svg class="flower d" viewBox="0 0 120 120" aria-hidden="true"><use href="#rose"/></svg>
-    <svg class="illus" viewBox="0 0 160 140" aria-hidden="true"><use href="#${ev.art}"/></svg>
+    ${scene(ev.people)}
+    <div class="emblem-wrap art-${ev.art}" aria-hidden="true"><svg class="emblem" viewBox="0 0 160 140"><use href="#${ev.art}"/></svg>${ev.art === "gramophone" ? `<span class="note n1">&#9834;</span><span class="note n2">&#9835;</span><span class="note n3">&#9834;</span>` : ""}</div>
     <h3>${ev.name}</h3>
     <div class="when">${fmtDate(s)} &middot; ${fmtDay(s)}</div>
+    ${ev.note ? `<span class="chip${ev.girlsOnly ? " girls" : ""}">${ev.girlsOnly ? "&#10047; " : ""}${ev.note}</span>` : ""}
     <p class="desc">${ev.description}</p>
     <div class="meta">
-      <div><span class="label">Starts at</span><strong>${fmtTime(s)}</strong></div>
-      <div><span class="label">Venue</span><strong>${WEDDING.venue}</strong></div>
+      <div><span class="label">Time</span><strong>${ev.time}</strong></div>
+      <div><span class="label">Venue</span><strong>${v.name}</strong>${v.note ? `<small>${v.note}</small>` : ""}</div>
     </div>
     <div class="theme">
-      <span class="label">Colour Theme</span>
-      <em>${ev.theme}</em>
-      <div class="swatches">${ev.swatches.map(c => `<span style="background:${c}" title="${c}"></span>`).join("")}</div>
+      <span class="label">Dress Code</span>
+      <em>${ev.dress}</em>
+      ${ev.swatches.length ? `<div class="swatches">${ev.swatches.map((c, k) => `<span style="background:${c};--i:${k}" title="${c}"></span>`).join("")}</div>` : ""}
     </div>
-    <div class="actions"><a class="btn" target="_blank" rel="noopener" href="${gcalLink(ev.name + " · " + WEDDING.couple, ev.start, ev.end, ev.description)}">Add to calendar</a></div>`;
+    <div class="actions">
+      <a class="btn" target="_blank" rel="noopener" href="${gcalLink(ev.name + " · " + WEDDING.couple, ev.start, ev.end, ev.description, v.name)}">Add to calendar</a>
+      ${map ? `<a class="btn" target="_blank" rel="noopener" href="${map}">Directions</a>` : ""}
+    </div>`;
   list.appendChild(card);
 });
+
+/* ---- venues list ---- */
+const vlist = $("#venue-list");
+Object.keys(VENUES).forEach(key => {
+  const v = VENUES[key], evs = WEDDING.events.filter(e => e.venue === key).map(e => e.name);
+  if (!evs.length) return;
+  const map = mapUrl(v);
+  const el = document.createElement("div");
+  el.className = "venue-item";
+  el.innerHTML = `<strong>${v.name}</strong><span class="for">${evs.join(" &middot; ")}</span>` +
+    (v.note ? `<small>${v.note}</small>` : "") +
+    (map ? `<a class="btn" target="_blank" rel="noopener" href="${map}">Directions</a>` : "");
+  vlist.appendChild(el);
+});
 $("#ics-all").addEventListener("click", e => { e.preventDefault();
-  downloadIcs(WEDDING.events.map(ev => ({ title: ev.name + " · " + WEDDING.couple, start: ev.start, end: ev.end, details: ev.description })), "saurabh-mayuri-celebrations.ics"); });
+  downloadIcs(WEDDING.events.map(ev => ({ title: ev.name + " · " + WEDDING.couple, start: ev.start, end: ev.end,
+    details: ev.description + " Dress code: " + ev.dress, location: venueOf(ev.venue).name })), "saurabh-mayuri-celebrations.ics"); });
 
 /* ---- reveal on scroll ---- */
 const io = new IntersectionObserver(entries => entries.forEach(en => {
