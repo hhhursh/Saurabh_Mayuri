@@ -354,7 +354,54 @@ footer .water{position:absolute;left:0;right:0;bottom:0;height:56px;background:v
 .paper{margin:-10px 3px}
 .paper-inner{padding:68px 42px 60px;border-left:0;border-right:0;box-shadow:inset 14px 0 0 -12px rgba(185,138,46,.45),inset -14px 0 0 -12px rgba(185,138,46,.45)}
 .paper-inner .mandala{width:46px;height:46px}
-.inv .person .name{font-size:clamp(2.4rem,11vw,3.1rem)}@media (prefers-reduced-motion:reduce){
+.inv .person .name{font-size:clamp(2.4rem,11vw,3.1rem)}/* tap hint: solid badge that reads clearly over the painting */
+.unveil .tap{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(180deg,#8e2433,#5e1520);color:#fbe7b0;
+  font-size:.74rem;font-weight:600;letter-spacing:.18em;white-space:nowrap;padding:10px 20px 10px 12px;border:1.5px solid #e9cd84;
+  box-shadow:0 0 0 4px rgba(94,21,32,.25),0 8px 20px rgba(40,10,10,.4);text-shadow:0 1px 1px rgba(0,0,0,.35);
+  animation:tapBob 1.8s ease-in-out infinite;opacity:1}
+.unveil .tap.reveal:not(.in){opacity:0}
+.tap-icon{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fbe7b0;color:#7d1f2a;
+  font-size:15px;letter-spacing:0;transform:rotate(-90deg);animation:tapPoke 1.8s ease-in-out infinite}
+@keyframes tapBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes tapPoke{0%,100%{transform:rotate(-90deg) translateX(0)}50%{transform:rotate(-90deg) translateX(3px)}}.inv h1{margin:10px 0 0}
+.inv .families{display:block;margin-top:10px}
+/* address buttons that invite a tap */
+.map-btn{display:flex;align-items:center;gap:10px;margin:10px auto 2px;max-width:310px;padding:10px 16px 10px 12px;border-radius:16px;text-align:left;text-decoration:none;
+  background:linear-gradient(180deg,#8e2433,#5e1520);color:#fbe7b0;border:1.5px solid #e9cd84;box-shadow:0 6px 16px rgba(94,21,32,.28);
+  animation:nudgeBtn 3.2s ease-in-out infinite;transform-origin:50% 50%}
+.map-btn span{flex:1;font-family:var(--serif);font-size:.98rem;line-height:1.3;color:#fff6e0}
+.map-btn em{display:none}
+.map-btn .pin{flex:none;width:30px;height:30px;padding:5px;border-radius:50%;background:#fbe7b0;color:#c63a45;animation:pinBob 1.6s ease-in-out infinite}
+.map-btn::after{content:"\2197";flex:none;font-size:1.1rem;color:#e9cd84}
+.map-btn:hover,.map-btn:focus-visible{animation-play-state:paused;filter:brightness(1.1);outline:none}
+@keyframes nudgeBtn{0%,70%,100%{transform:none}76%{transform:rotate(-2deg) scale(1.02)}82%{transform:rotate(2deg) scale(1.02)}88%{transform:rotate(-1.4deg)}94%{transform:rotate(1deg)}}
+@keyframes pinBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.card .actions .map-btn{margin-top:4px}
+.venue-item .map-btn{margin-top:8px}
+/* hint to keep scrolling once the scroll is open */
+.continue-hint{display:none;flex-direction:column;align-items:center;gap:2px;margin-top:48px;white-space:nowrap;padding:10px 22px;border-radius:999px;text-decoration:none;
+  background:rgba(251,243,225,.95);border:1.5px solid #b98a2e;color:var(--maroon);box-shadow:0 6px 16px rgba(60,30,0,.25);
+  font-family:var(--serif-display);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase}
+.continue-hint.show{display:flex;animation:fadeUp 1s ease both}
+.continue-hint svg{width:22px;height:22px;animation:bob 1.6s ease-in-out infinite}/* address button: short label, still prompting */
+.map-btn{display:inline-flex;max-width:none;margin:8px 4px 2px;padding:8px 18px 8px 8px;border-radius:999px;vertical-align:middle}
+.map-btn span{flex:none;font-family:var(--serif-display);font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;line-height:1}
+.map-btn .pin{width:28px;height:28px}/* floating music button */
+.music-btn{position:fixed;right:max(16px,calc(50vw - 264px));bottom:20px;z-index:60;width:50px;height:50px;border-radius:50%;cursor:pointer;
+  display:grid;place-items:center;background:linear-gradient(180deg,#8e2433,#5e1520);color:#fbe7b0;border:1.5px solid #e9cd84;
+  box-shadow:0 0 0 4px rgba(94,21,32,.18),0 8px 20px rgba(40,10,10,.35);animation:fadeUp .6s ease both}
+.music-btn[hidden]{display:none}
+.music-btn .note{width:22px;height:22px}
+.music-btn.on .note{display:none}
+.music-btn .bars{display:none;align-items:flex-end;gap:3px;height:18px}
+.music-btn.on .bars{display:flex}
+.music-btn .bars i{width:3px;height:100%;border-radius:2px;background:currentColor;animation:eq 1s ease-in-out infinite;transform-origin:bottom}
+.music-btn .bars i:nth-child(2){animation-delay:-.35s}.music-btn .bars i:nth-child(3){animation-delay:-.7s}
+.music-btn .slash{position:absolute;width:28px;height:2px;background:#fbe7b0;transform:rotate(-45deg);border-radius:2px;box-shadow:0 0 0 1px #6e1a26}
+.music-btn.on .slash{display:none}
+.music-btn.on{animation:fadeUp .6s ease both,musicGlow 2.4s ease-in-out infinite}
+@keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+@keyframes musicGlow{0%,100%{box-shadow:0 0 0 4px rgba(94,21,32,.18),0 8px 20px rgba(40,10,10,.35)}50%{box-shadow:0 0 0 9px rgba(233,205,132,.25),0 8px 20px rgba(40,10,10,.35)}}@media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .petals{display:none}
 }
@@ -640,21 +687,21 @@ footer .water{position:absolute;left:0;right:0;bottom:0;height:56px;background:v
       <div class="paper" id="scroll-paper">
         <div class="paper-inner inv"><span class="mandala tl"></span><span class="mandala tr"></span>
           <div class="monogram" aria-hidden="true"><img src="monogram.png" alt=""></div>
-          <span class="label">Together with their families</span>
           <h1 class="h-display">Wedding Invitation</h1>
+          <span class="label families">Together with their families</span>
           <svg class="divider" viewBox="0 0 240 30" aria-hidden="true"><use href="#flourish"/></svg>
-          <p class="blessing">request the honour of your presence at the wedding ceremony of</p>
+          <p class="blessing">We request the honour of your presence at the wedding ceremony of</p>
 
           <div class="person">
             <span class="label">The Groom</span>
             <div class="name">Saurabh</div>
-            <div class="parents">son of Mr. &amp; Mrs. ________</div>
+            <div class="parents">son of<br>Mr.&nbsp;&amp;&nbsp;Mrs.&nbsp;Ramakant&nbsp;Chavan</div>
           </div>
           <div class="amp">&amp;</div>
           <div class="person">
             <span class="label">The Bride</span>
             <div class="name">Mayuri</div>
-            <div class="parents">daughter of Mr. &amp; Mrs. ________</div>
+            <div class="parents">daughter of<br>Mr.&nbsp;&amp;&nbsp;Mrs.&nbsp;Vilas&nbsp;Rane</div>
           </div>
 
           <div class="date-block">
@@ -682,7 +729,8 @@ footer .water{position:absolute;left:0;right:0;bottom:0;height:56px;background:v
       <span class="seal" aria-hidden="true"><img src="monogram-gold.png" alt=""></span>
       <span class="tassel l" aria-hidden="true"></span><span class="tassel r" aria-hidden="true"></span>
     </button>
-    <p class="tap reveal" id="tap-hint">Tap the scroll to open</p>
+    <a class="continue-hint" id="continue-hint" href="#events" aria-label="Scroll down to see the celebrations"><span>Scroll to see the celebrations</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 7l6 6 6-6M6 13l6 6 6-6"/></svg></a>
+    <p class="tap reveal" id="tap-hint"><span class="tap-icon" aria-hidden="true">&#9758;</span>Tap the scroll to open</p>
   </section>
 
   <!-- ================= 3. Revealed after opening ================= -->
@@ -728,7 +776,6 @@ footer .water{position:absolute;left:0;right:0;bottom:0;height:56px;background:v
       </svg>
       <p class="closing reveal">Your presence and blessings will make our celebration complete.</p>
       <div class="signature reveal">Saurabh &amp; Mayuri</div>
-      <p class="label hashtag reveal">#SaurabhWedsMayuri</p>
       <div class="water" aria-hidden="true"></div>
     </footer>
   </div>
@@ -736,6 +783,12 @@ footer .water{position:absolute;left:0;right:0;bottom:0;height:56px;background:v
 
 <div class="petals" id="petals" aria-hidden="true"></div>
 
+<audio id="bg-music" src="music.mp3" loop preload="none"></audio>
+<button class="music-btn" id="music-btn" type="button" aria-label="Play music" aria-pressed="false" hidden>
+  <svg class="note" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V5.5l11-2v11.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.6" fill="currentColor"/><circle cx="17.5" cy="15" r="2.6" fill="currentColor"/></svg>
+  <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span class="slash" aria-hidden="true"></span>
+</button>
 <script>
 /* =====================================================================
    EDIT YOUR DETAILS HERE
@@ -745,9 +798,11 @@ footer .water{position:absolute;left:0;right:0;bottom:0;height:56px;background:v
    ===================================================================== */
 const VENUES = {
   parle:  { name: "Hotel Parle International", map: "Hotel Parle International",
+            address: "Next to Dinanath Mangeshkar Hall, Agarwal Market, Park Road, Vile Parle East, Mumbai 400057",
             url: "https://www.google.com/maps/place/Hotel+Parle+International/@19.1011557,72.8425177,17z/data=!3m1!4b1!4m9!3m8!1s0x3be7c9b6ca337023:0xcf33641afd9a960d!5m2!4m1!1i2!8m2!3d19.1011506!4d72.8450926!16s%2Fg%2F1tf6q7rf" },
-  hall:   { name: "Uttarbhartiya Sangh Hall",  map: "Uttar Bharatiya Sangh Bhavan",
-            url: "https://www.google.com/maps/place/Uttar+Bharatiya+Sangh+Bhavan/@19.0706867,72.8470353,17z/data=!3m1!4b1!4m6!3m5!1s0x3be7c91d2d75f033:0x195af96ef3ccd23d!8m2!3d19.0706816!4d72.8496102!16s%2Fg%2F11gcdt7ktc" },
+  hall:   { name: "Uttarbhartiya Sangh Hall",  map: "Uttar Bhawan Hall",
+            address: "Uttar Bhartiya Building, Sharada Devi Road, F Block, Bandra Kurla Complex, Bandra East, Mumbai 400051",
+            url: "https://www.google.com/maps/place/Uttar+Bhawan+Hall/@19.0705794,72.8492996,19.45z/data=!4m15!1m8!3m7!1s0x3be7c91d40bb9ebd:0x2ead9c8177055af6!2sUttar+Bhartiya+Building,+Centre+for+the+Study+of+Social+Change,+Sharada+Devi+Rd,+F+Block+Bandra+Kurla+Complex,+Siddharth+Nagar,+Bandra+East,+Mumbai,+Maharashtra+400051!3b1!8m2!3d19.0698168!4d72.8501402!16s%2Fg%2F11w7qcw228!3m5!1s0x3be7c96096bc19b7:0x956a08d73743caf6!8m2!3d19.0708075!4d72.8496956!16s%2Fg%2F11gnrlst25?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
   home:   { name: "Residence",                 note: "Address shared personally", map: null }
 };
 
@@ -777,11 +832,11 @@ const WEDDING = {
     { name: "Mehendi", start: "2027-02-15T15:00", end: "2027-02-15T19:00", time: "3:00 PM onwards",
       venue: "home", note: "Girls only", girlsOnly: true, art: "pomegranate", accent: "#3d6b4a",
       description: "An afternoon of henna, songs and sweet treats, just for the girls.",
-      dress: "Ethnic wear in green, brown or red", swatches: ["#2f6b3a", "#7a4a2a", "#b3202f"],
+      dress: "Ethnic wear in green, pink, brown or red", swatches: ["#2f6b3a", "#e0618a", "#7a4a2a", "#b3202f"],
       people: [
         { g: "f", o: "lehenga", c: "#2f6b3a", a: "#b3202f", skin: "#e0ac69", henna: true },
         { g: "f", o: "anarkali", c: "#7a4a2a", a: "#e9cd84", skin: "#f1c27d", henna: true, hair: "bun" },
-        { g: "f", o: "saree", c: "#b3202f", a: "#2f6b3a", skin: "#c68642", henna: true }
+        { g: "f", o: "saree", c: "#e0618a", a: "#2f6b3a", skin: "#c68642", henna: true }
       ] },
     { name: "Wedding", start: "2027-02-16T16:40", end: "2027-02-16T19:30", time: "Muhurta 4:40 PM",
       venue: "hall", art: "lotus", accent: "#7d1f2a",
@@ -796,9 +851,10 @@ const WEDDING = {
     { name: "Reception", start: "2027-02-16T20:00", end: "2027-02-16T23:30", time: "8:00 PM onwards",
       venue: "hall", art: "elephant", accent: "#1f3f6b",
       description: "Dinner and celebration as we welcome the newlyweds for the very first time.",
-      dress: "Suits, bandgalas and evening wear", swatches: [],
+      dress: "Suits and bandgalas · sarees, gowns and evening wear", swatches: [],
       people: [
         { g: "m", o: "suit", c: "#1f2f4f", a: "#ffffff", pants: "#1f2f4f", skin: "#e0ac69" },
+        { g: "f", o: "gown", c: "#7a1f3d", a: "#f2c6cf", skin: "#c68642", shimmer: true },
         { g: "f", o: "saree", c: "#e8c6cf", a: "#c9a34a", skin: "#f1c27d", shimmer: true, hair: "bun" },
         { g: "m", o: "bandgala", c: "#efe6d2", a: "#b98a2e", pants: "#2a2a2a", skin: "#c68642" }
       ] }
@@ -1035,7 +1091,7 @@ WEDDING.events.forEach(ev => {
     </div>
     <div class="actions">
       <a class="btn" target="_blank" rel="noopener" href="${gcalLink(ev.name + " · " + WEDDING.couple, ev.start, ev.end, ev.description, v.name)}">Add to calendar</a>
-      ${map ? `<a class="btn" target="_blank" rel="noopener" href="${map}">Directions</a>` : ""}
+      ${map ? `<a class="map-btn" target="_blank" rel="noopener" href="${map}" aria-label="Directions to ${v.name}: ${v.address}"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z" fill="currentColor"/><circle cx="12" cy="9" r="2.6" fill="#7d1f2a"/></svg><span>Address</span><em>Tap for directions</em></a>` : ""}
     </div>`;
   list.appendChild(card);
 });
@@ -1050,7 +1106,7 @@ Object.keys(VENUES).forEach(key => {
   el.className = "venue-item";
   el.innerHTML = `<strong>${v.name}</strong><span class="for">${evs.join(" &middot; ")}</span>` +
     (v.note ? `<small>${v.note}</small>` : "") +
-    (map ? `<a class="btn" target="_blank" rel="noopener" href="${map}">Directions</a>` : "");
+    (map ? `<a class="map-btn" target="_blank" rel="noopener" href="${map}" aria-label="Directions to ${v.name}: ${v.address}"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z" fill="currentColor"/><circle cx="12" cy="9" r="2.6" fill="#7d1f2a"/></svg><span>Address</span><em>Tap for directions</em></a>` : "");
   vlist.appendChild(el);
 });
 $("#ics-all").addEventListener("click", e => { e.preventDefault();
@@ -1085,18 +1141,37 @@ function dropPetals(n, spread) {
 /* ---- open the scroll ---- */
 const scroll = $("#scroll");
 let opened = false;
-scroll.addEventListener("click", () => {
+/* background music: starts with the scroll tap (a tap lets browsers play sound), toggled by the floating button */
+const Music = (() => {
+  const audio = $("#bg-music"), btn = $("#music-btn");
+  let wanted = false, fade;
+  const show = on => { btn.hidden = false; btn.classList.toggle("on", on);
+    btn.setAttribute("aria-pressed", on); btn.setAttribute("aria-label", on ? "Pause music" : "Play music"); };
+  const ramp = to => { clearInterval(fade); fade = setInterval(() => {
+      const v = audio.volume + (to > audio.volume ? .04 : -.06);
+      if ((to > audio.volume && v >= to) || (to <= audio.volume && v <= to)) { audio.volume = to; clearInterval(fade); if (!to) audio.pause(); }
+      else audio.volume = Math.max(0, Math.min(1, v)); }, 80); };
+  const play = () => { wanted = true; audio.volume = 0;
+    audio.play().then(() => { ramp(.6); show(true); }).catch(() => show(false)); };
+  const pause = () => { wanted = false; ramp(0); show(false); };
+  btn.addEventListener("click", () => wanted ? pause() : play());
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) { if (wanted) audio.pause(); } else if (wanted) audio.play().catch(() => {}); });
+  return { play };
+})();scroll.addEventListener("click", () => {
   if (opened) return;
   opened = true;
   scroll.classList.add("open");
   scroll.setAttribute("aria-expanded", "true");
   scroll.setAttribute("aria-label", "Wedding invitation");
   $("#tap-hint").classList.add("gone");
+  Music.play();
   dropPetals(70, 3);
   setTimeout(() => dropPetals(40, 4), 3500);
   setTimeout(() => {
     const after = $("#after");
     after.hidden = false;
+    $("#continue-hint").classList.add("show");
     observeAll(after);
   }, 1800);
 });
@@ -1114,5 +1189,6 @@ function tick() {
 }
 tick(); setInterval(tick, 1000);
 </script>
+
 </body>
 </html>

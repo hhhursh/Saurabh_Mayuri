@@ -11,7 +11,7 @@ A single-page, scrollable wedding invitation. No build step: the page is `index.
 
 ## Editing
 - **Events, times, venues, dress codes and map links:** the `VENUES` and `WEDDING` objects near the top of the `<script>` in `index.html`.
-- **Parents' names and wording:** search `index.html` for `________`.
+- **Parents' names and wording:** search `index.html` for `class="parents"`.
 
 ## Hosting
 Served by GitHub Pages from the `main` branch root.
